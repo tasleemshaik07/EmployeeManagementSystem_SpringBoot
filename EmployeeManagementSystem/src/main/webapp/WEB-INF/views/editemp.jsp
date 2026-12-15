@@ -172,25 +172,62 @@
             <input type="text" name="age" value="<%= request.getParameter("age") %>" required />
 
 
-			<label>Gender</label>
-            <div class="gender">
-                <label><input type="radio" name="gender" value="male" required /> Male</label>
-                <label><input type="radio" name="gender" value="female" required /> Female</label>
-                <label><input type="radio" name="gender" value="others" required /> Others</label>
-            </div>
+			<label for="gender">Gender</label>
+
+<div class="gender">
+    <label>
+        <input type="radio" name="gender" value="male"
+        <%= "male".equals(request.getParameter("gender")) ? "checked" : "" %>>
+        Male
+    </label>
+
+    <label>
+        <input type="radio" name="gender" value="female"
+        <%= "female".equals(request.getParameter("gender")) ? "checked" : "" %>>
+        Female
+    </label>
+
+    <label>
+        <input type="radio" name="gender" value="others"
+        <%= "others".equals(request.getParameter("gender")) ? "checked" : "" %>>
+        Others
+    </label>
+</div>
+
 
             <label for="mobile">Mobile</label>
-            <input type="text" name="mobile" value="<%= request.getParameter("mobileno") %>" pattern="[0-9]{10}" required />
+<input type="text" name="mobile"
+value="<%= request.getParameter("mobile") %>"
+pattern="[0-9]{10}" required />
 
 
             <label for="department">Department</label>
             <input type="text" name="department" value="<%= request.getParameter("department") %>"required />
 
             <label for="address">Address</label>
-            <textarea name="address" rows="3" required><%= request.getParameter("address") %></textarea>
+<textarea name="address" rows="3" required><%= request.getParameter("address") %></textarea>
 
             <button type="submit">Edit</button>
         </form>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
     </div>
     <div id="registration" class="container">
         

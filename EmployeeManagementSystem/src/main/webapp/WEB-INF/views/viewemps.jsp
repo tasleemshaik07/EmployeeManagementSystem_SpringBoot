@@ -1,236 +1,259 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
- <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Employee Management System</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            background-size:100% 100%;
-            background-position: center;
-            background-repeat: no-repeat;
-            min-height: 100vh;
-            padding-top: 150px;
-            transition: background-image 0.5s ease;
-        }
+<title>Employee Management System</title>
 
-        .welcome-bar {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            text-align: center;
-            padding: 15px 0;
-            font-size: 24px;
-            font-weight: bold;
-            color: whitesmoke;
-            z-index: 1000;
-        }
-        .welcome-bar:hover{
-            text-decoration: none;
-            color: beige;
-        }
+<style>
 
-        nav {
-            position: fixed;
-            top: 55px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            padding: 15px 0;
-            z-index: 999;
-            background-color: transparent;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 18px;
-            cursor: pointer;
-        }
+body {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding-top: 150px;
+    transition: background-image 0.5s ease;
+}
 
-        nav a:hover {
-            text-decoration: underline;
-            color:#D81B60;
-        }
+.welcome-bar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: whitesmoke;
+    z-index: 1000;
+}
 
-        .container,
-        .section-content,
-        .home-content {
-            max-width: 1200px;
-            margin: 30px auto;
-            background: rgba(255, 255, 255, 0.6);
-            padding: 30px;
-            border-radius: 25px;
-            border: 2px solid #444;
-            display: none;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-        .home-content:hover{
-            text-decoration: none;
-            color: black;
-        }
+.welcome-bar:hover {
+    color: beige;
+}
 
+nav {
+    position: fixed;
+    top: 55px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px 0;
+    z-index: 999;
+    background-color: transparent;
+}
 
-        form {
-            display: flex;
-            flex-direction: column;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+}
 
-        label {
-            margin-top: 12px;
-            font-weight: bold;
-        }
+nav a:hover {
+    text-decoration: underline;
+    color: #D81B60;
+}
 
-        input,
-        select,
-        textarea {
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #aaa;
-            border-radius: 5px;
-        }
+.container,
+.section-content {
+    max-width: 1200px;
+    margin: 30px auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 25px;
+    border: 2px solid #444;
+    display: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
 
-        .gender {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 5px;
-        }
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: darkslategray;
+}
 
-        .gender label {
-            font-weight: normal;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
 
-        button {
-            margin-top: 20px;
-            padding: 12px;
-            background-color: lightblue;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
+th, td {
+    border: 1px solid #444;
+    padding: 12px;
+    text-align: center;
+}
 
-        button:hover {
-            background-color: #005f9e;
-        }
+th {
+    background-color: lightblue;
+    color: black;
+}
 
-        .home-content {
-            text-align: center;
-            font-size: 24px;
-            font-weight: bold;
-            color: darkslategray;
-        }
-    </style>
+tr:hover {
+    background-color: #f2f2f2;
+}
+
+table a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #005f9e;
+}
+
+table a:hover {
+    text-decoration: underline;
+}
+
+.delete {
+    color: red;
+}
+
+</style>
 </head>
 
-<body >
-    <div class="welcome-bar" >
+<body>
+
+    <div class="welcome-bar">
         <h3>WELCOME TO EMPLOYEE MANAGEMENT SYSTEM</h3>
     </div>
 
     <nav>
         <a href="adminpage">Home</a>
-        <a href="findAll">view All Employees</a>
+        <a href="findAll">View All Employees</a>
         <a href="searchemployee">Search Employee</a>
         <a href="emplogout">Logout</a>
     </nav>
+
     <div id="home" class="container">
-      <h2>Welcome to  <%= session.getAttribute("email") %></h2>  
-           <table border="1">
-         <tr>
-      <th>Id</th>
-      <th>Name</th>
-      <th>Email</th>
-      <th>Password</th>
-      <th>Age</th>
-      <th>Department</th>
-      <th>Mobile</th>
-      <th>Gender</th>
-      <th>Address</th>
-      <th>Update</th>
-      <th>Delete</th>
-      </tr>
-      <c:forEach var="employee" items="${emplist}">
-      <tr>
-      <td>${employee.id}</td>
-      <td>${employee.name}</td>
-      <td>${employee.email}</td>
-      <td>${employee.password}</td>
-      <td>${employee.age}</td>
-      <td>${employee.department}</td>
-      <td>${employee.mobile}</td>
-      <td>${employee.gender}</td>
-      <td>${employee.address}</td>
-      <td><a href = 'updateemp?id=${employee.id}&name=${employee.name}&email=${employee.email}&password=${employee.password}&age=${employee.age}&department=${employee.department}&mobileno=${employee.mobile}&gender=${employee.gender}&address=${employee.address}'>Edit</a></td>
-      <td><a href= 'delete?id=${employee.id}'>Delete</a></td>
-      </tr>
-      </c:forEach>
-      </table>
- 
-    </div>
-    <div id="registration" class="container">
-        
-    </div>
-    <div id="login" class="container">
-     
-    </div>
 
-    <div id="admin" class="section-content">
-        
-    </div>
+        <h2>
+            Welcome to ${sessionScope.email}
+        </h2>
 
-    <div id="about" class="section-content">
-        
-    </div>
+        <table>
 
-    <div id="contact" class="section-content">
-        
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Mobile</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+
+            <c:forEach var="employee" items="${emplist}">
+
+                <tr>
+
+                    <td>${employee.id}</td>
+
+                    <td>${employee.name}</td>
+
+                    <td>${employee.email}</td>
+
+                    <td>${employee.age}</td>
+
+                    <td>${employee.department}</td>
+
+                    <td>${employee.mobile}</td>
+
+                    <td>${employee.gender}</td>
+
+                    <td>${employee.address}</td>
+
+                    <td>
+                        <a href="updateemp?id=${employee.id}&name=${fn:escapeXml(employee.name)}&email=${fn:escapeXml(employee.email)}&age=${employee.age}&department=${fn:escapeXml(employee.department)}&mobile=${employee.mobile}&gender=${fn:escapeXml(employee.gender)}&address=${fn:escapeXml(employee.address)}">
+                            Edit
+                        </a>
+                    </td>
+
+                    <td>
+                        <a class="delete"
+                           href="delete?id=${employee.id}"
+                           onclick="return confirm('Are you sure you want to delete this employee?')">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+
+            </c:forEach>
+
+        </table>
+
     </div>
 
     <script>
+
         function showSection(sectionId) {
-            const sections = ['home', 'registration', 'login', 'admin', 'about', 'contact'];
+
+            const sections = [
+                'home',
+                'registration',
+                'login',
+                'admin',
+                'about',
+                'contact'
+            ];
+
             const backgrounds = {
-            	    home: 'url("https://i.pinimg.com/1200x/d3/82/40/d38240d535629c210f9a152c22eb8edc.jpg")',
 
-            	    registration: 'url("https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg")',
+                home: 'url("https://i.pinimg.com/1200x/d3/82/40/d38240d535629c210f9a152c22eb8edc.jpg")',
 
-            	    login: 'url("https://images.unsplash.com/photo-1593642532400-2682810df593")',
+                registration: 'url("https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg")',
 
-            	    admin: 'url("https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg")',
+                login: 'url("https://images.unsplash.com/photo-1593642532400-2682810df593")',
 
-            	    about: 'url("https://images.unsplash.com/photo-1598257006455-0270f1f2b459")',
+                admin: 'url("https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg")',
 
-            	    contact: 'url("https://images.pexels.com/photos/5668859/pexels-photo-5668859.jpeg")'
-            	};
+                about: 'url("https://images.unsplash.com/photo-1598257006455-0270f1f2b459")',
 
+                contact: 'url("https://images.pexels.com/photos/5668859/pexels-photo-5668859.jpeg")'
 
+            };
 
             sections.forEach(id => {
-                document.getElementById(id).style.display = (id === sectionId) ? 'block' : 'none';
+
+                const section = document.getElementById(id);
+
+                if (section) {
+                    section.style.display =
+                        (id === sectionId) ? 'block' : 'none';
+                }
+
             });
 
-            document.body.style.backgroundImage = backgrounds[sectionId] || '';
+            document.body.style.backgroundImage =
+                backgrounds[sectionId] || '';
+
         }
 
         showSection('home');
+
     </script>
 
 </body>
-
 </html>
